@@ -1,4 +1,80 @@
-.dark{
-  background-color: #222;
-  color: white;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #fff7f9;
+  --surface: #ffffff;
+  --tint: #fdeff3;
+  --line: #f4dde5;
+  --ink: #2b1a21;
+  --muted: #8c6f7a;
+  --accent: #e66b92;
+  --accent-ink: #ffffff;
+  color-scheme: light;
 }
+
+:root.dark {
+  --canvas: #1a1216;
+  --surface: #241a1f;
+  --tint: #2d2026;
+  --line: #3b2a33;
+  --ink: #f7eaef;
+  --muted: #b99ca7;
+  --accent: #f08cab;
+  --accent-ink: #2b1019;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-serif: "Newsreader", "Lyon Text", Georgia, serif;
+}
+
+html { font-size: 112.5%; }
+
+@media (min-width: 1536px) { html { font-size: 125%; } }
+
+body {
+  margin: 0;
+  transition: background-color 200ms, color 200ms;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "SF Pro Display", "Geist Sans", "Helvetica Neue", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply w-full cursor-pointer rounded-md border-0 bg-accent px-4 py-3 text-sm font-medium text-accent-ink transition active:scale-[0.98];
+  }
+  .btn:hover { opacity: 0.85; }
+
+  .field-label { @apply mb-1.5 block text-sm text-muted; }
+  .field {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition;
+  }
+  .field:focus { border-color: var(--accent); }
+
+  .auth-card { @apply w-full max-w-md rounded-xl border border-line bg-surface p-8; }
+  .qty { @apply h-8 w-8 cursor-pointer rounded-md border border-line bg-surface text-ink transition hover:border-accent; }
+  .link { @apply text-ink underline underline-offset-4 decoration-accent/40 hover:decoration-accent; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
